@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0a0a0f;
+font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+overflow-x:hidden;
+color:#ff66b2;
+text-align:center;
+min-height:100vh;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+.content{
+position:relative;
+z-index:2;
+padding:20px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+h1{
+font-size:clamp(2rem,8vw,3.5rem);
+color:#ff1493;
+animation:glowPulse 2s infinite;
+margin-bottom:30px;
+}
+
+@keyframes glowPulse{
+0%{text-shadow:0 0 10px #ff1493;}
+50%{text-shadow:0 0 40px #ff1493;}
+100%{text-shadow:0 0 10px #ff1493;}
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+button{
+padding:15px 40px;
+font-size:clamp(1rem,4vw,1.3rem);
+border:2px solid #ff1493;
+background:transparent;
+color:#ff1493;
+border-radius:50px;
+cursor:pointer;
+transition:0.3s;
+font-weight:bold;
+}
+
+button:hover{
+background:#ff1493;
+color:#0a0a0f;
+box-shadow:0 0 25px #ff1493;
+transform:translateY(-3px);
+}
+
+#message{
+display:none;
+width:90%;
+max-width:600px;
+margin:30px auto;
+background:rgba(17,17,24,0.9);
+padding:30px;
+border-radius:20px;
+border:2px solid #ff1493;
+font-size:clamp(1rem,3vw,1.2rem);
+line-height:2;
+white-space:pre-line;
+opacity:0;
+transition:opacity 1s;
+}
+
+#message.show{
+opacity:1;
+}
+
+.photos{
+display:none;
+margin-top:30px;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.photos img{
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+border:3px solid #ff1493;
+box-shadow:0 0 25px rgba(255,20,147,0.6);
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+.heart{
+position:fixed;
+color:#ff1493;
+animation:floatUp 6s linear;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+#finalLove{
+display:none;
+font-size:60px;
+color:#ff1493;
+margin-top:30px;
+animation:glowPulse 2s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="content">
+
+<h1>Will You Be My Valentine?</h1>
+
+<div class="buttons">
+<button id="yesBtn" onclick="sayYes()">Yes 💝</button>
+<button id="noBtn" onmouseover="moveNo()">No 💔</button>
+</div>
+
+<div id="message"></div>
+
+<div class="photos" id="photos">
+
+<img src="b9cabf30-affb-4beb-9e27-87b62a68b0ac.jpg">
+<img src="43f23acd-849f-4587-9e3f-af251ae7dc78.jpg">
+<img src="4f43523b-8aec-401b-85e2-8ed0ca4dfaf9.jpg">
+
+</div>
+
+<div id="finalLove">I LOVE YOU</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const messageDiv=document.getElementById("message");
+const photosDiv=document.getElementById("photos");
+
+function moveNo(){
+
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-80);
+
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+const text=`Haiii Jai Jai hehe
+
+You pressed yes. I knew you would, even if you pressed "no" you cant press it muheheheheheh.
+
+I like you more than words explain. Your smile changes my whole mood. Your voice calms my mind. Every moment with you feels important.
+
+I want more memories with you. More laughs. More random talks. More quiet moments together.
+
+I see my future with you. I want you beside me through good days and hard days.
+
+Thank you for staying. Thank you for being you.
+
+I love you.`;
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+messageDiv.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeMessage,30);
+}
+
+}
+
+function sayYes(){
+
+yesBtn.style.display="none";
+noBtn.style.display="none";
+
+messageDiv.style.display="block";
+messageDiv.classList.add("show");
+
+typeMessage();
+
+createHearts();
+
+setTimeout(()=>{
+photosDiv.style.display="flex";
+},3000);
+
+setTimeout(()=>{
+document.getElementById("finalLove").style.display="block";
+},6000);
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.fontSize=Math.random()*20+15+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+}
+
+document.addEventListener("mousemove",function(e){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="❤";
+heart.style.position="fixed";
+heart.style.left=e.clientX+"px";
+heart.style.top=e.clientY+"px";
+heart.style.color="#ff1493";
+heart.style.fontSize="14px";
+heart.style.pointerEvents="none";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},600);
+
+});
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+
+window.addEventListener("resize",resize);
+resize();
+
+let stars=[];
+
+for(let i=0;i<150;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.5
+});
+
+}
+
+function drawStars(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+stars.forEach(s=>{
+
+ctx.fillStyle="#ff1493";
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+});
+
+requestAnimationFrame(drawStars);
+
+}
+
+drawStars();
+
+</script>
+
+</body>
+</html>
